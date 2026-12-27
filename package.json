@@ -1,0 +1,55 @@
+{
+  "name": "welloffice",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Well Office — open WellRead, WellWrite, WellShow, and WellSheet from one place.",
+  "main": "./out/main/index.js",
+  "author": "Well Office",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "pack": "npm run build && electron-builder --dir",
+    "dist": "npm run build && electron-builder"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  },
+  "build": {
+    "appId": "com.welloffice.app",
+    "productName": "WellOffice",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*"
+    ],
+    "mac": {
+      "icon": "src/renderer/public/app-icon.png",
+      "category": "public.app-category.productivity",
+      "target": ["dmg", "zip"]
+    },
+    "linux": {
+      "icon": "src/renderer/public/app-icon.png",
+      "target": ["AppImage"]
+    },
+    "win": {
+      "icon": "src/renderer/public/app-icon.png",
+      "target": ["nsis"]
+    }
+  }
+}
